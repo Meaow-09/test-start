@@ -1,4 +1,4 @@
-export const ERROR_MESSAGES = {
+export const ERROR_MESSAGES: Record<string, string> = {
     stringError: "gimme a string maaaan !!!",
     connectionError: "Could not connect to the thing ...",
 };
