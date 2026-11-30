@@ -17,12 +17,14 @@ describe("user related functions", () => {
         });
     });
 
-    // it("checking object formatting", () => {
-    //     const newUser = createUser({
-    //         name: "John",
-    //         email: "john@example.com",
-    //         avatar: "john.jpg"
-    //     });
-    //     expect(newUser).toMatch()
-    // })
+    it("checking object formatting", () => {
+        const newUser = createUser({
+            name: "John",
+            email: "john@example.com",
+            avatar: "john.jpg"
+        });
+        expect(newUser).toMatchObject({
+            name: "John"
+        })
+    })
 })
