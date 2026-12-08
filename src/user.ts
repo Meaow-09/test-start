@@ -1,13 +1,38 @@
-type User = {
-    avatar: string;
+export type User = {
+    id?: number;
+    name: string;
     email: string;
-    name: string
+    address: {
+        city: string | null,
+        country: string | null
+    };
+    skills: string[];
+    avatar: string | null;
 }
 
-export function createUser(input: User): User {
+type userInput = {
+    name: string;
+    email: string;
+    address?: {
+        city?: string | null,
+        country?: string | null
+    };
+    skills?: string[];
+    avatar?: string | null;
+}
+
+let nextId = 1;
+
+export function createUser(input: userInput): User {
     return {
-        avatar: input.avatar,
+        id: nextId++,
+        name: input.name,
         email: input.email,
-        name: input.name
+        address: {
+            city: input.address?.city ?? null,
+            country: input.address?.country ?? null
+        },
+        skills: [...(input.skills ?? [])],
+        avatar: input.avatar ?? null
     }
 }
